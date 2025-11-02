@@ -1,0 +1,65 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>com.abm.mainet.aqua</groupId>
+	<artifactId>aquaPortal</artifactId>
+	<version>${aqua.parent.version}</version>
+	<packaging>pom</packaging>
+
+	<properties>
+		<aqua.parent.version>0.0.1-SNAPSHOT</aqua.parent.version>
+		<java.version>1.8</java.version>
+		<maven.compiler.source>1.8</maven.compiler.source>
+		<maven.compiler.target>1.8</maven.compiler.target>
+	</properties>
+	<name>Parent</name>
+	<dependencies>
+
+		<!-- Servlet/JSP -->
+		<dependency>
+			<groupId>javax.servlet</groupId>
+			<artifactId>javax.servlet-api</artifactId>
+			<version>3.0.1</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+            <groupId>com.sbi.epay</groupId>
+            <artifactId>aes3</artifactId>
+            <version>6.0</version>
+        </dependency>
+		<dependency>
+    		<groupId>net.taldius</groupId>
+    		<artifactId>clamav</artifactId>
+    		<version>1.0</version>
+		</dependency>
+        <!-- End of SBI Payment jar Dependency -->
+	</dependencies>
+
+	<modules>
+		<module>auth</module>
+		<module>cms</module> 
+		<module>common</module>
+		<!--module>mobile</module-->
+		<module>water</module>
+		<module>web</module>
+		<module>../MainetPortal/mainetPortal-authentication</module>
+		<module>../MainetPortal/mainetPortal-cms</module> 
+		<module>../MainetPortal/mainetPortal-mobile</module>
+		<module>../MainetPortal/mainetPortal-water</module>
+		<module>../MainetPortal/mainetPortal-common</module>
+	</modules>
+	<build>
+		<pluginManagement>
+			<plugins>
+				<plugin>
+					<groupId>org.wildfly.plugins</groupId>
+					<artifactId>wildfly-maven-plugin</artifactId>
+					<version>1.1.0.Final</version>
+					<configuration>
+						<skip>true</skip>
+					</configuration>
+				</plugin>
+			</plugins>
+		</pluginManagement>
+	</build>
+</project>

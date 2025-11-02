@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><project-modules id="moduleCoreId" project-version="1.5.0">
+    <wb-module deploy-name="MainetPortal">
+        <wb-resource deploy-path="/" source-path="/target/m2e-wtp/web-resources"/>
+        <wb-resource deploy-path="/" source-path="/src/main/webapp" tag="defaultRootSource"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/src/main/java"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/src/main/resources"/>
+        <dependent-module archiveName="AquaPortalWater-0.1-SNAPSHOT.jar" deploy-path="/WEB-INF/lib" handle="module:/resource/AquaPortalWater/AquaPortalWater">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="AquaPortalCommon-0.1-SNAPSHOT.jar" deploy-path="/WEB-INF/lib" handle="module:/resource/AquaPortalCommon/AquaPortalCommon">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="AquaPortalAuth-0.1-SNAPSHOT.jar" deploy-path="/WEB-INF/lib" handle="module:/resource/AquaPortalAuth/AquaPortalAuth">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="AquaPortalCms-0.1-SNAPSHOT.jar" deploy-path="/WEB-INF/lib" handle="module:/resource/AquaPortalCms/AquaPortalCms">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="mainetPortal-mobile-1.1-SNAPSHOT.jar" deploy-path="/WEB-INF/lib" handle="module:/resource/mainetPortal-mobile/mainetPortal-mobile">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <property name="context-root" value="MainetPortal"/>
+        <property name="java-output-path" value="/AquaPortalWeb/target/classes"/>
+        <property name="component.exclusion.patterns" value="WEB-INF/lib/mainetPortal-common-1.1-SNAPSHOT.jar,WEB-INF/lib/mainetPortal-water-1.1-SNAPSHOT.jar,WEB-INF/lib/mainetPortal-authentication-1.1-SNAPSHOT.jar,WEB-INF/lib/mainetPortal-cms-1.1-SNAPSHOT.jar"/>
+    </wb-module>
+</project-modules>

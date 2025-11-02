@@ -1,0 +1,4 @@
+com\abm\mainet\cms\ui\controller\AccessibilityController.class
+com\abm\mainet\cms\ui\controller\CitizenHomeController.class
+com\abm\mainet\cms\ui\controller\CitizenFeedBackController.class
+com\abm\mainet\cms\ui\controller\ULBController.class

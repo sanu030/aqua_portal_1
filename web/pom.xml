@@ -1,0 +1,123 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>com.abm.mainet.aqua.web</groupId>
+	<artifactId>AquaPortalWeb</artifactId>
+	<version>0.1-SNAPSHOT</version>
+	<name>web</name>
+	<url>http://maven.apache.org</url>
+	<packaging>war</packaging>
+	<properties>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+	</properties>
+
+	<parent>
+		<groupId>com.abm.mainet.aqua</groupId>
+		<artifactId>aquaPortal</artifactId>
+		<version>${aqua.parent.version}</version>
+	</parent>
+	<dependencies>
+		<dependency>
+			<groupId>com.abm.mainet.aqua.water</groupId>
+			<artifactId>AquaPortalWater</artifactId>
+			<version>0.1-SNAPSHOT</version>
+		</dependency>
+		<dependency>
+		  <groupId>com.abm.mainet.aqua.auth</groupId>
+		  <artifactId>AquaPortalAuth</artifactId>
+		  <version>0.1-SNAPSHOT</version>
+		</dependency>
+		<dependency>
+			<groupId>com.abm.mainet.aqua.cms</groupId>
+			<artifactId>AquaPortalCms</artifactId>
+			<version>0.1-SNAPSHOT</version>
+		</dependency>
+		<dependency>
+			<groupId>com.abm.mainet.mobile</groupId>
+			<artifactId>mainetPortal-mobile</artifactId>
+			<version>1.1-SNAPSHOT</version>
+		</dependency>
+		<dependency>
+			<groupId>javax.servlet</groupId>
+			<artifactId>javax.servlet-api</artifactId>
+			<version>3.0.1</version>
+			<scope>provided</scope>
+		</dependency>
+	</dependencies>
+
+
+	<build>
+		<finalName>MainetPortal</finalName>
+		<resources>
+			<resource>
+				<directory>src/main/resources</directory>
+			</resource>
+			<resource>
+				<directory>${project.basedir}/../../MainetPortal/mainetPortal-Web/src/main/resources</directory>
+			</resource>
+
+		</resources>
+		<pluginManagement>
+			<plugins>
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-assembly-plugin</artifactId>
+
+					<configuration>
+						<!-- get all project dependencies -->
+						<descriptorRefs>
+							<descriptorRef>jar-with-dependencies</descriptorRef>
+						</descriptorRefs>
+						<excludes>
+							<exclude>mainetPortal*.jar</exclude>
+						</excludes>
+					</configuration>
+					<executions>
+
+					</executions>
+				</plugin>
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-war-plugin</artifactId>
+					<version>3.2.2</version>
+					<configuration>
+						<webResources>
+							
+							<webResource>
+								<!-- this is relative to the pom.xml directory -->
+								<directory>src/main/webapp</directory>
+							</webResource>
+							<webResource>
+								<!-- this is relative to the pom.xml directory -->
+								<directory>${project.basedir}/../../MainetPortal/mainetPortal-web/src/main/webapp</directory>
+							</webResource>
+
+						</webResources>
+						<packagingExcludes>
+							WEB-INF/lib/mainetPortal-common-1.1-SNAPSHOT.jar,
+							WEB-INF/lib/mainetPortal-water-1.1-SNAPSHOT.jar,
+							WEB-INF/lib/mainetPortal-authentication-1.1-SNAPSHOT.jar,
+							WEB-INF/lib/mainetPortal-cms-1.1-SNAPSHOT.jar
+						</packagingExcludes>
+					</configuration>
+				</plugin>
+				<plugin>
+				   <groupId>org.wildfly.plugins</groupId>
+				   <artifactId>wildfly-maven-plugin</artifactId>
+				   <version>1.1.0.Final</version>
+				   <configuration>
+				    <force>true</force>
+				    <hostname>${hostname}</hostname>
+				    <port>${port}</port>
+				    <username>${username}</username>
+				    <password>${password}</password>
+				    <filename>${filename}</filename>
+				    <skip>false</skip>
+				  </configuration>
+				</plugin>
+			</plugins>
+		</pluginManagement>
+	</build>
+
+</project>

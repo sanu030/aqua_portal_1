@@ -1,0 +1,57 @@
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+	pageEncoding="ISO-8859-1"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="form" uri="http://www.springframework.org/tags/form"%>
+<%@ taglib prefix="spring" uri="http://www.springframework.org/tags"%>
+<%@ taglib prefix="apptags" tagdir="/WEB-INF/tags"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
+	<div class="content" id="content">
+	<div class="widget">
+		<div class="widget-header">
+			<h2><spring:message code="" text="Application History" /></h2>
+			<div class="additional-btn"><a href="#" data-toggle="tooltip" data-original-title="Help"><i class="fa fa-question-circle fa-lg"></i></a> </div>
+		</div>
+		<div class="widget-content padding">
+	  <form:form class="form-horizontal" name="Application History">
+		<div id="ActionHistory" class="panel-collapse collapse in">
+			<div class="panel-body">
+				<div class="table-responsive">
+					<table class="table table-bordered table-condensed">
+		  <tr>
+		  	<th><spring:message code="care.srno" text="Sr. No."/></th>
+		    <th width="20%"><spring:message code="care.datetime" text="Date & Time"/></th>
+		    <th width="18%"><spring:message code="" text="Task Name"/></th>
+		    <th width="18%"><spring:message code="care.Action" text="Action"/></th>
+		    <th><spring:message code="care.designation" text="Designation"/></th>
+		    <th width="20%"><spring:message code="care.remarks" text="Remarks"/></th>
+		    <%-- <th><spring:message code="care.attachments" text="Attachments"/></th> --%>
+		  </tr>
+		  <c:set var="rowCount" value="0" scope="page" />
+		  <c:forEach items="${actions}" var="action" varStatus="status">
+               <tr>
+                 <td ><c:set var="rowCount" value="${rowCount+1}" scope="page" /><c:out value="${rowCount}"></c:out></td>
+                 <td ><c:out value="${action.dateOfAction}"></c:out></td>
+                 <td ><c:out value="${action.taskName}"></c:out></td>
+                 <td><c:out value="${action.decision}"></c:out></td>
+                 <td><c:out value="${action.empGroupDescEng}"></c:out></td>
+                 <td><c:out value="${action.comments}"></c:out></td>
+                <%--   <td>
+                  <ul>
+                  <c:forEach items="${action.attachements}" var="lookUp" varStatus="status">
+                  <li><apptags:filedownload filename="${lookUp.lookUpCode}" filePath="${lookUp.defaultVal}" actionUrl="NewWaterConnectionForm.html?Download"></apptags:filedownload></li>
+                  </c:forEach>
+                  </ul>
+                  </td> --%>
+		            </tr>
+		           </c:forEach>
+			     </table>
+				</div>
+			</div>
+		 </div>
+		 <div class="text-center clear padding-10">
+		 <apptags:backButton url="CitizenHome.html"></apptags:backButton>
+		 </div>
+		</form:form>
+		</div>
+	</div>
+</div>

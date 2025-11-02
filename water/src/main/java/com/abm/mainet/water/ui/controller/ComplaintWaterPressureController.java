@@ -1,0 +1,159 @@
+package com.abm.mainet.water.ui.controller;
+
+import java.util.Date;
+
+import javax.servlet.http.HttpServletRequest;
+
+import org.apache.commons.lang.StringUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.servlet.ModelAndView;
+
+import com.abm.mainet.common.constant.MainetConstants;
+import com.abm.mainet.common.domain.Employee;
+import com.abm.mainet.common.domain.PortalService;
+import com.abm.mainet.common.service.IPortalServiceMasterService;
+import com.abm.mainet.common.ui.controller.AbstractFormController;
+import com.abm.mainet.common.ui.view.JsonViewObject;
+import com.abm.mainet.common.util.UserSession;
+import com.abm.mainet.dms.service.FileUploadServiceValidator;
+import com.abm.mainet.water.dto.RTSCommonDTO;
+import com.abm.mainet.water.dto.RTSRequestDTO;
+import com.abm.mainet.water.service.RTSService;
+import com.abm.mainet.water.ui.model.RTSModel;
+
+@Controller
+@RequestMapping("/ComplaintWaterPressure.html")
+public class ComplaintWaterPressureController extends AbstractFormController<RTSModel> {
+	
+	@Autowired
+	IPortalServiceMasterService iPortalService;
+
+	@Autowired
+	RTSService rTSService;
+	
+	@RequestMapping(method = { RequestMethod.POST,RequestMethod.GET })
+	public ModelAndView index(final HttpServletRequest httpServletRequest, @RequestParam(value="str",required=false) String str,
+			@RequestParam(value="ns",required=false) String ns, @RequestParam(value="ULBID",required=false) String ULBID,@RequestParam(value="ULBDistrict",required=false) String ULBDistrict) {
+		sessionCleanup(httpServletRequest);
+		this.getModel().setCommonHelpDocs("ComplaintWaterPressure.html");
+		FileUploadServiceValidator.getCurrent().sessionCleanUpForFileUpload();
+		getModel().bind(httpServletRequest);
+		final RTSModel model = this.getModel();
+
+		final Long orgId = UserSession.getCurrent().getOrganisation().getOrgid();
+		final Long serviceId = iPortalService
+				.getServiceId(MainetConstants.WaterServiceShortCode.COMPLAINT_ABOUT_WATER_PRESSURE_SERVICE, orgId);
+		PortalService service = iPortalService.getPortalService(serviceId);
+
+		model.setServiceName(service.getServiceName());
+		model.setServiceId(serviceId);
+		model.setServiceMaster(service);
+		model.getRequestRTSDto().setServiceShortCode(service.getShortName());
+	    final Long deptId = service.getPsmDpDeptid();
+        model.getRequestRTSDto().setServiceId(serviceId);
+        model.getRequestRTSDto().setDeptId(deptId);
+        model.getRequestRTSDto().setOrgId(orgId);
+        ModelAndView mv = new ModelAndView("ComplaintWaterPressure", MainetConstants.FORM_NAME, getModel());
+		mv=	getAapleSarkarView(mv, str, ns);
+        return mv;
+
+	}
+	
+	
+	private ModelAndView getAapleSarkarView(ModelAndView mv, String str, String ns) {
+		String authentication = "";
+		if (StringUtils.isNotBlank(str) && StringUtils.isNotBlank(ns)) {
+			 authentication = getModel().getAuthenticationData(str, ns);
+			if (!authentication.equalsIgnoreCase(MainetConstants.MENU.FALSE)) {
+				this.getModel().setTenant(authentication);
+			}
+		}
+			Employee emp = UserSession.getCurrent().getEmployee();
+			if (emp.getEmploginname().equalsIgnoreCase("NOUSER")
+					&& StringUtils.isNotBlank(authentication) && !authentication.equalsIgnoreCase(MainetConstants.MENU.FALSE)) {
+				return mv;
+
+			} else if (!emp.getEmploginname().equalsIgnoreCase("NOUSER")) {
+				return mv;
+			} else {
+				mv = new ModelAndView("AutherizationFail", MainetConstants.FORM_NAME, getModel());
+			}
+		
+		return mv;
+	}
+	
+	
+	 private void setRequestApplicantDetails() {
+	        final RTSModel model = this.getModel();
+	        final RTSRequestDTO reqDTO = model.getRequestRTSDto();
+	        final RTSCommonDTO appDTO = model.getRequestRTSDto().getRtsDto();
+	        // reqDTO.setApplicationType(model.getCsmrInfo().getApplicantType());
+	        reqDTO.setmName(appDTO.getApplicantMiddleName());
+	        reqDTO.setfName(appDTO.getApplicantFirstName());
+	        reqDTO.setlName(appDTO.getApplicantLastName());
+	        reqDTO.setEmail(appDTO.getEmailId());
+	        reqDTO.setMobileNo(appDTO.getMobileNo());
+	        reqDTO.setTitleId(appDTO.getApplicantTitle());
+	        reqDTO.setSacNo(appDTO.getSacNo());
+	        reqDTO.setLangId((long) MainetConstants.DEFAULT_LANGUAGE_ID);
+	    }
+
+	    @RequestMapping(method = RequestMethod.POST, params = "getCcnDetails")
+	    public ModelAndView getCcnDetails(final HttpServletRequest httpServletRequest) {
+	        bindModel(httpServletRequest);
+	        RTSModel model = this.getModel();
+	        model.setRequestRTSDto(rTSService.getCcnDetailsByCsCcn(model.getRequestRTSDto()));
+	        return new ModelAndView("ComplaintWaterPressureForm", "command", model);
+	    }
+
+	    @RequestMapping(method = RequestMethod.POST, params = "saveApplication")
+	    public ModelAndView saveApplication(
+	            final HttpServletRequest httpServletRequest) {
+	        bindModel(httpServletRequest);
+	        final RTSModel model = getModel();
+	        UserSession session = UserSession.getCurrent();
+	        final Long empId = session.getEmployee().getEmpId();
+	        final String macAddress = session.getEmployee().getEmppiservername();
+	        final Long orgId = session.getOrganisation().getOrgid();
+
+	        setRequestApplicantDetails();
+	        RTSCommonDTO rtsDto = model.getRequestRTSDto().getRtsDto();
+	        if (null != this.getModel().getTenant()) {
+	        	model.getRequestRTSDto().setTenant(model.getTenant());
+			}
+	        model.getRequestRTSDto().setApplicationId(model.getApmApplicationId());
+	        rtsDto.setOrgId(orgId);
+	        rtsDto.setCreatedBy(empId);
+	        rtsDto.setCreatedDate(new Date());
+	        rtsDto.setIsDeleted(MainetConstants.FlagN);
+	        rtsDto.setLgIpMac(macAddress);
+	        rtsDto.setServiceId(model.getRequestRTSDto().getServiceId());
+	        model.getRequestRTSDto().setEmpId(empId);
+	        model.getRequestRTSDto().setUserId(empId);
+
+	        model.setRequestRTSDto(rTSService.saveComaplaintWaterPressureApplication(model.getRequestRTSDto()));
+	        if(null != model.getRequestRTSDto().getRtsDto().getApplicationId() && null != model.getRequestRTSDto().getTenant()) {
+	        	rTSService.aapaleSarakarPortalEntry(String.valueOf(model.getRequestRTSDto().getRtsDto().getApplicationId()), model.getRequestRTSDto().getTenant(), String.valueOf(model.getServiceMaster().getSlaDays()));    	   
+    		 }
+	        
+	        model.setSuccessMessage("Your action saved successfully . your application no is : "
+	                + model.getRequestRTSDto().getRtsDto().getApplicationId());
+	        return jsonResult(JsonViewObject.successResult(model
+	                .getSuccessMessage()));
+
+	    }
+	    
+	    @RequestMapping(method = RequestMethod.POST, params = "validateSacNo")
+	    public @ResponseBody String validateSacNo(
+	            final HttpServletRequest httpServletRequest, @RequestParam("sacNo") String sacNo) {
+	        bindModel(httpServletRequest);
+	        String msg = rTSService.validateSACNumber(sacNo
+	                );
+	        return msg;
+	    }
+}
